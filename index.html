@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Okinawa Odyssey | 2026 親子之旅</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Lato', 'sans-serif'], serif: ['Playfair Display', 'serif'] },
+                    colors: {
+                        ocean: { 900: '#0f172a', 800: '#1e293b', 700: '#006994', 500: '#0ea5e9' },
+                        sand: '#fdfbf7', coral: '#ff6b6b', gold: '#d4af37'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #fdfbf7; color: #1e293b; }
+        .boarding-pass {
+            background-image: radial-gradient(circle at 0 50%, transparent 10px, white 11px),
+                              radial-gradient(circle at 100% 50%, transparent 10px, white 11px);
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.05));
+        }
+        .day-card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .day-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1); }
+        .custom-checkbox:checked + span { text-decoration: line-through; color: #9ca3af; }
+        .fun-pass { @apply inline-block px-1.5 py-0.5 bg-yellow-100 text-yellow-800 text-[9px] rounded font-bold ml-1 align-middle border border-yellow-200; }
+    </style>
+</head>
+<body class="antialiased font-sans">
+
+    <!--導覽列-->
+    <nav id="navbar" class="fixed w-full z-50 bg-white/80 backdrop-blur-md border-b border-transparent transition-all duration-500 h-20 flex items-center">
+        <div class="max-w-7xl mx-auto px-6 w-full flex justify-between items-center">
+            <a href="#" class="font-serif text-2xl font-bold text-ocean-900 tracking-tighter">OKINAWA<span class="text-coral">.</span></a>
+            <div class="hidden md:flex space-x-10 items-center">
+                <a href="#flights" class="nav-link text-[10px] uppercase tracking-[0.2em] font-bold text-gray-400 hover:text-coral transition">Flights</a>
+                <a href="#accommodation" class="nav-link text-[10px] uppercase tracking-[0.2em] font-bold text-gray-400 hover:text-coral transition">Stays</a>
+                <a href="#itinerary" class="nav-link text-[10px] uppercase tracking-[0.2em] font-bold text-ocean-900 transition">Journey</a>
+                <a href="#packing" class="nav-link text-[10px] uppercase tracking-[0.2em] font-bold text-gray-400 hover:text-coral transition">Checklist</a>
+            </div>
+            <button id="menu-toggle" class="md:hidden p-2 text-ocean-900">
+                <svg id="menu-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/></svg>
+            </button>
+        </div>
+    </nav>
+
+    <!--手機選單-->
+    <div id="mobile-menu" class="fixed inset-0 z-40 bg-white translate-x-full transition-transform duration-300 md:hidden flex flex-col justify-center items-center space-y-8 text-2xl font-serif">
+        <a href="#flights" class="mobile-link">航班資訊</a>
+        <a href="#accommodation" class="mobile-link">住宿安排</a>
+        <a href="#itinerary" class="mobile-link">每日行程</a>
+        <a href="#packing" class="mobile-link">打包清單</a>
+    </div>
+
+    <!--首頁視覺-->
+    <section class="relative h-[90vh] flex items-center justify-center bg-ocean-900 overflow-hidden">
+        <div class="absolute inset-0 opacity-60 bg-[url('S__58892290.jpg')] bg-cover bg-center"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-ocean-900/30 via-ocean-900/10 to-sand"></div>
+        <div class="relative text-center px-4">
+            <span class="inline-block text-coral font-bold tracking-[0.4em] uppercase text-xs mb-6 drop-shadow-md">Winter 2026 Expedition</span>
+            <h1 class="font-serif text-7xl md:text-9xl text-white mb-8 leading-none drop-shadow-lg">Azure<br/><span class="italic text-gold">Odyssey</span></h1>
+            <p class="text-ocean-900 text-lg font-bold tracking-widest bg-white/20 backdrop-blur-sm px-6 py-2 rounded-full inline-block">六天五夜 · 自駕 · 沖繩深度之旅</p>
+        </div>
+    </section>
+
+    <!--航班資訊-->
+    <section id="flights" class="py-24 px-6 max-w-5xl mx-auto">
+        <h2 class="font-serif text-4xl text-center mb-16">Flight Schedule</h2>
+        <div class="grid md:grid-cols-2 gap-8">
+            <div class="boarding-pass bg-white p-8 rounded-2xl border border-gray-100">
+                <div class="flex justify-between text-[10px] font-bold text-gray-400 uppercase tracking-widest border-b pb-4 mb-6">
+                    <span>Flight FD 230</span><span class="text-coral">Departure</span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <div class="text-center"><p class="text-3xl font-serif font-bold">TPE</p><p class="text-xs text-gray-500">Jan 26 13:25</p></div>
+                    <div class="h-px flex-1 bg-gray-100 mx-6 relative"><span class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-lg">✈</span></div>
+                    <div class="text-center"><p class="text-3xl font-serif font-bold">OKA</p><p class="text-xs text-gray-500">15:55</p></div>
+                </div>
+            </div>
+            <div class="boarding-pass bg-white p-8 rounded-2xl border border-gray-100">
+                <div class="flex justify-between text-[10px] font-bold text-gray-400 uppercase tracking-widest border-b pb-4 mb-6">
+                    <span>Flight FD 231</span><span class="text-ocean-700">Return</span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <div class="text-center"><p class="text-3xl font-serif font-bold">OKA</p><p class="text-xs text-gray-500">Jan 31 16:55</p></div>
+                    <div class="h-px flex-1 bg-gray-100 mx-6 relative"><span class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-lg rotate-180">✈</span></div>
+                    <div class="text-center"><p class="text-3xl font-serif font-bold">TPE</p><p class="text-xs text-gray-500">17:35</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!--住宿安排-->
+    <section id="accommodation" class="py-24 bg-ocean-900 text-white">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="font-serif text-5xl mb-12">Base Camps</h2>
+            <div class="grid md:grid-cols-2 gap-12 text-left">
+                <div class="group border-l-2 border-gold pl-6 py-2 bg-white/5 rounded-r-xl">
+                    <span class="text-gold text-xs font-bold tracking-widest uppercase">Jan 26 - 29 (3 Nights)</span>
+                    <h3 class="text-2xl font-serif mt-2">Naha Tokyu REI Hotel</h3>
+                    <p class="text-gray-400 text-sm mt-2 leading-relaxed">近旭橋站。首日從機場搭單軌或計程車約10分鐘即可抵達。</p>
+                </div>
+                <div class="group border-l-2 border-coral pl-6 py-2 bg-white/5 rounded-r-xl">
+                    <span class="text-coral text-xs font-bold tracking-widest uppercase">Jan 29 - 31 (2 Nights)</span>
+                    <h3 class="text-2xl font-serif mt-2">星野 BEB5 沖繩瀨良垣</h3>
+                    <p class="text-gray-400 text-sm mt-2 leading-relaxed">恩納村時尚渡假村。那霸至恩納村車程約1.5小時。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!--每日行程-->
+    <section id="itinerary" class="py-24 px-6 bg-sand">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="font-serif text-5xl text-center mb-20">The Daily Log</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Day 1 -->
+                <div class="day-card bg-white p-8 rounded-3xl border border-gray-100 flex flex-col h-full">
+                    <div class="flex justify-between items-start mb-6">
+                        <span class="text-5xl font-serif text-ocean-900/5 leading-none">01</span>
+                        <span class="text-[10px] font-bold text-gray-400 uppercase tracking-tighter">Jan 26 Mon</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">抵達與電車移動</h3>
+                    <div class="space-y-4 flex-grow text-sm text-gray-600">
+                        <p class="font-bold text-ocean-900">• 16:00 落地那霸</p>
+                        <p>搭乘 <span class="font-bold text-ocean-700">沖繩都市單軌電車</span> 前往飯店 Check-in。今日不取車，於飯店周邊或國際通自由用餐。</p>
+                    </div>
+                    <div class="mt-8 pt-4 border-t text-[10px] font-bold text-ocean-700 flex items-center">
+                        <span class="mr-2">🚝</span> 機場至旭橋站約 10m
+                    </div>
+                </div>
+
+                <!-- Day 2 -->
+                <div class="day-card bg-white p-8 rounded-3xl border border-gray-100 flex flex-col h-full">
+                    <div class="flex justify-between items-start mb-6">
+                        <span class="text-5xl font-serif text-ocean-900/5 leading-none">02</span>
+                        <span class="text-[10px] font-bold text-coral uppercase tracking-tighter">Jan 27 Tue</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">草莓與鐘乳石</h3>
+                    <div class="space-y-6 flex-grow text-sm">
+                        <div class="bg-ocean-50 p-3 rounded-lg border border-ocean-100">
+                            <p class="font-bold text-ocean-900 mb-1">🚗 早上取車</p>
+                            <p class="text-[11px] text-ocean-800 leading-tight mb-2">ORIX 旭橋站西店 (飯店步行可達)</p>
+                            <a href="https://tc.tabirai.net/car/okinawa/company/orix/branch/?PID=2023" target="_blank" rel="noopener noreferrer" class="inline-block px-3 py-1 bg-ocean-700 text-white rounded text-[10px] font-bold transition hover:bg-ocean-800">分店資訊 ↗</a>
+                        </div>
+                        <div>
+                            <p class="font-bold text-ocean-900">南城草莓園 (10:30)</p>
+                            <p class="text-xs text-gray-500 mb-2">冬季限定採草莓體驗。</p>
+                        </div>
+                        <div class="border-l-2 border-gray-100 pl-4 py-1">
+                            <p class="font-bold text-ocean-900">玉泉洞 沖繩世界<span class="fun-pass">Fun Pass</span></p>
+                            <p class="text-xs text-gray-500 mb-2">下午：鐘乳石洞與太鼓舞表演。</p>
+                            <a href="https://www.gyokusendo.co.jp/okinawaworld/tw/" target="_blank" rel="noopener noreferrer" class="inline-block px-3 py-1 bg-gray-100 hover:bg-coral hover:text-white rounded text-[10px] font-bold transition">景點介紹 ↗</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Day 3 -->
+                <div class="day-card bg-white p-8 rounded-3xl border border-gray-100 flex flex-col h-full">
+                    <div class="flex justify-between items-start mb-6">
+                        <span class="text-5xl font-serif text-ocean-900/5 leading-none">03</span>
+                        <span class="text-[10px] font-bold text-purple-400 uppercase tracking-tighter">Jan 28 Wed</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">藝術與購物</h3>
+                    <div class="space-y-6 flex-grow text-sm">
+                        <div class="bg-gray-50 p-3 rounded-lg border border-gray-100">
+                            <p class="font-bold text-ocean-900">✨ teamLab DFS</p>
+                            <p class="text-[11px] text-gray-500 mb-2">上午 10:30 入場，沉浸式藝術體驗。</p>
+                            <a href="https://www.teamlab.art/e/futurepark-okinawa/" target="_blank" rel="noopener noreferrer" class="inline-block px-2 py-1 bg-white border border-gray-200 hover:bg-purple-600 hover:text-white rounded text-[10px] font-bold transition">景點介紹 ↗</a>
+                        </div>
+                        <div class="border-l-2 border-gray-100 pl-4 py-1">
+                            <p class="font-bold text-ocean-900">iias 沖繩豐崎 + DMM<span class="fun-pass">Fun Pass</span></p>
+                            <p class="text-xs text-gray-500">下午：商場午餐逛街 ➔ 水族館參觀。</p>
+                        </div>
+                        <div class="pt-2 border-t border-dashed">
+                            <p class="font-bold text-purple-700">🌙 東南植物園夜飾</p>
+                            <a href="https://www.southeast-botanical.jp/tw/" target="_blank" rel="noopener noreferrer" class="inline-block px-2 py-1 bg-gray-100 hover:bg-purple-700 hover:text-white rounded text-[10px] font-bold transition">景點介紹 ↗</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Day 4 -->
+                <div class="day-card bg-white p-8 rounded-3xl border border-gray-100 flex flex-col h-full">
+                    <div class="flex justify-between items-start mb-6">
+                        <span class="text-5xl font-serif text-ocean-900/5 leading-none">04</span>
+                        <span class="text-[10px] font-bold text-gold uppercase tracking-tighter">Jan 29 Thu</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">公園與海岸</h3>
+                    <div class="space-y-6 flex-grow text-sm">
+                        <div class="border-l-2 border-gray-100 pl-4 py-1">
+                            <p class="font-bold text-ocean-900">中城/浦添公園 ➔ 萬座毛<span class="fun-pass">Fun Pass</span></p>
+                            <p class="text-xs text-gray-500 mb-2">上午：親子公園放電後前往萬座毛。</p>
+                            <a href="https://www.okinawastory.jp/spot/00004558" target="_blank" rel="noopener noreferrer" class="inline-block px-3 py-1 bg-gray-100 hover:bg-coral hover:text-white rounded text-[10px] font-bold transition">景點介紹 ↗</a>
+                        </div>
+                        <div class="border-l-2 border-gray-100 pl-4 py-1">
+                            <p class="font-bold text-ocean-900 block">入住 BEB5 瀨良垣</p>
+                            <p class="text-xs text-gray-500">下午：自由活動 / 美國村。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Day 5 -->
+                <div class="day-card bg-white p-8 rounded-3xl border border-gray-100 flex flex-col h-full">
+                    <div class="flex justify-between items-start mb-6">
+                        <span class="text-5xl font-serif text-ocean-900/5 leading-none">05</span>
+                        <span class="text-[10px] font-bold text-sky-400 uppercase tracking-tighter">Jan 30 Fri</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">海洋與古城</h3>
+                    <div class="space-y-6 flex-grow text-sm">
+                        <div class="border-l-2 border-gray-100 pl-4 py-1">
+                            <p class="font-bold text-ocean-900">美麗海水族館<span class="fun-pass">Fun Pass</span></p>
+                            <p class="text-xs text-gray-500 mb-2">上午：08:30 抵達，欣賞黑潮之海。</p>
+                            <a href="https://churaumi.okinawa/tc/" target="_blank" rel="noopener noreferrer" class="inline-block px-3 py-1 bg-gray-100 hover:bg-coral hover:text-white rounded text-[10px] font-bold transition">景點介紹 ↗</a>
+                        </div>
+                        <div class="border-l-2 border-gray-100 pl-4 py-1">
+                            <p class="font-bold text-ocean-900">今歸仁城跡</p>
+                            <p class="text-xs text-gray-500 mb-2">下午：世界遺產賞櫻 (18:00閉園)。</p>
+                            <a href="https://www.okinawastory.jp/spot/00004128" target="_blank" rel="noopener noreferrer" class="inline-block px-3 py-1 bg-gray-100 hover:bg-coral hover:text-white rounded text-[10px] font-bold transition">景點介紹 ↗</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Day 6 -->
+                <div class="day-card bg-white p-8 rounded-3xl border border-gray-100 flex flex-col h-full">
+                    <div class="flex justify-between items-start mb-6">
+                        <span class="text-5xl font-serif text-ocean-900/5 leading-none">06</span>
+                        <span class="text-[10px] font-bold text-gray-400 uppercase tracking-tighter">Jan 31 Sat</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">賦歸</h3>
+                    <div class="space-y-6 flex-grow text-sm">
+                        <div class="border-l-2 border-gray-100 pl-4 py-1">
+                            <p class="font-bold text-ocean-900">波上宮</p>
+                            <a href="https://naminouegu.jp/index_tc.html" target="_blank" rel="noopener noreferrer" class="inline-block px-2 py-1 bg-gray-100 hover:bg-coral hover:text-white rounded text-[10px] font-bold transition">景點介紹 ↗</a>
+                        </div>
+                        <div class="bg-gray-50 p-3 rounded-lg border border-gray-100">
+                            <p class="font-bold text-gray-900">市區午餐 ➔ 旭橋站還車</p>
+                            <p class="text-[11px] text-gray-500 mb-1">搭乘單軌電車 (12min) 至機場。</p>
+                            <p class="font-bold text-coral">✈ 14:00 抵達機場</p>
+                            <p class="text-[11px] text-gray-500">17:00 班機起飛。</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!--清單-->
+    <section id="packing" class="py-24 px-6">
+        <div class="max-w-4xl mx-auto bg-white p-12 rounded-[3rem] shadow-sm border border-gray-50">
+            <h2 class="font-serif text-4xl text-center mb-16">Essentials</h2>
+            <div class="grid sm:grid-cols-2 gap-12">
+                <!-- 證件與預約 -->
+                <div class="space-y-4">
+                    <h4 class="text-xs font-bold text-coral tracking-widest uppercase mb-6 border-b pb-2">Booking & Docs</h4>
+                    <label class="flex items-center space-x-4 cursor-pointer group">
+                        <input type="checkbox" class="w-5 h-5 rounded accent-coral">
+                        <span class="text-sm group-hover:text-coral transition">護照 / 駕照 / 日文譯本</span>
+                    </label>
+                    <label class="flex items-center space-x-4 cursor-pointer group">
+                        <input type="checkbox" class="w-5 h-5 rounded accent-coral">
+                        <span class="text-sm group-hover:text-coral transition font-bold text-ocean-800">Visit Japan Web 事前填寫</span>
+                    </label>
+                    <label class="flex items-center space-x-4 cursor-pointer group">
+                        <input type="checkbox" class="w-5 h-5 rounded accent-coral">
+                        <span class="text-sm group-hover:text-coral transition">旅平險申請 (含突發疾病)</span>
+                    </label>
+                    <label class="flex items-center space-x-4 cursor-pointer group">
+                        <input type="checkbox" class="w-5 h-5 rounded accent-coral">
+                        <span class="text-sm group-hover:text-coral transition">teamLab 門票購妥</span>
+                    </label>
+                    <label class="flex items-center space-x-4 cursor-pointer group">
+                        <input type="checkbox" class="w-5 h-5 rounded accent-coral">
+                        <span class="text-sm group-hover:text-coral transition">旅遊套票 / 機場接送憑證</span>
+                    </label>
+                </div>
+                <!-- 健康與生活裝備 -->
+                <div class="space-y-4">
+                    <h4 class="text-xs font-bold text-ocean-700 tracking-widest uppercase mb-6 border-b pb-2">Health & Gear</h4>
+                    <label class="flex items-center space-x-4 cursor-pointer group">
+                        <input type="checkbox" class="w-5 h-5 rounded accent-ocean-700">
+                        <span class="text-sm group-hover:text-ocean-700 transition">口罩 (備足量)</span>
+                    </label>
+                    <label class="flex items-center space-x-4 cursor-pointer group">
+                        <input type="checkbox" class="w-5 h-5 rounded accent-ocean-700">
+                        <span class="text-sm group-hover:text-ocean-700 transition">常備藥 / <strong>溫度計</strong></span>
+                    </label>
+                    <label class="flex items-center space-x-4 cursor-pointer group">
+                        <input type="checkbox" class="w-5 h-5 rounded accent-ocean-700">
+                        <span class="text-sm group-hover:text-ocean-700 transition">泳衣 / 泳具 (飯店用)</span>
+                    </label>
+                    <label class="flex items-center space-x-4 cursor-pointer group">
+                        <input type="checkbox" class="w-5 h-5 rounded accent-ocean-700">
+                        <span class="text-sm group-hover:text-ocean-700 transition">日本網卡 / 行動電源</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-ocean-900 text-white py-20 text-center">
+        <p class="font-serif text-4xl mb-4">Okinawa Odyssey</p>
+        <p class="text-gray-500 text-[10px] uppercase tracking-[0.5em]">2026 Winter Expedition</p>
+    </footer>
+
+    <script>
+        const navbar = document.getElementById('navbar');
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) navbar.classList.add('bg-white/95', 'shadow-sm', 'h-16');
+            else navbar.classList.remove('bg-white/95', 'shadow-sm', 'h-16');
+        });
+
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('translate-x-0');
+            mobileMenu.classList.toggle('translate-x-full');
+        });
+    </script>
+</body>
+</html>
